@@ -1,11 +1,5 @@
 # 🎓 Learning Platform 
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-green)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue)
-![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
-
 **Learning Platform** — это Cloud-Native Backend для образовательной онлайн-платформы. Система обеспечивает полный цикл обучения: от создания курсов и записи студентов до сдачи домашних заданий и прохождения тестирования.
 
 Проект полностью контейнеризирован и готов к развертыванию одной командой благодаря **Docker Compose**.
@@ -175,56 +169,3 @@ curl -X POST http://localhost:8080/api/courses
 Закомментируйте строку initData(); в методе run класса DataInitializer.java.
 Или очистите базу данных перед тестами: docker-compose down -v.
 
-🏗️ Архитектура базы данных
----------------------------
-
-Модель данных спроектирована по 3-й нормальной форме и включает более 15 сущностей.
-
-```mermaid
-
-classDiagram
-
- Course "1" --> "*" Module : contains
-
- Module "1" --> "*" Lesson : contains
-
- Module "1" --> "1" Quiz : has
-
- Quiz "1" --> "*" Question : contains
-
- Question "1" --> "*" AnswerOption : options
-
- User "*" --> "*" Course : Enrollments
-
- Lesson "1" --> "*" Assignment : creates
-
- User "1" --> "*" Submission : submits
-
- User "1" --> "*" QuizSubmission : takes
-
-```
-
-📂 Структура проекта
---------------------
-
-```Plaintext
-
-src/main/java/com/example/learningplatform
-
-├── controller      # REST контроллеры (API Layer)
-
-├── dto             # Объекты передачи данных (Data Transfer Objects)
-
-├── entity          # JPA сущности (Database Layer)
-
-├── repository      # Интерфейсы доступа к БД (DAO)
-
-├── service         # Бизнес-логика (Business Layer)
-
-├── Dockerfile      # Конфигурация сборки образа
-
-├── docker-compose.yml # Оркестрация (App + DB)
-
-└── LearningPlatformApplication.java
-
-```
